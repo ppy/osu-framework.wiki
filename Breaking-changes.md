@@ -2,6 +2,12 @@ Occasionally we will make changes which require consumers of the framework to ma
 
 This page serves to give a list of all breaking/major changes.
 
+# vNext
+
+## `DrawablePool.Get()` wil now throw if the `DrawablePool` did not begin load
+
+Previously the pool would return drawables correctly before load, but it would not initialise the pool to correct default size, causing overheads on drawable retrieval (usually on update thread).
+
 # [2023.1213.0](https://github.com/ppy/osu-framework/releases/tag/2023.1213.0)
 
 ## `IParseable.Parse()` has received an `IFormatProvider` argument
