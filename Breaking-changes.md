@@ -8,6 +8,17 @@ This page serves to give a list of all breaking/major changes.
 
 Previously the pool would return drawables correctly before load, but it would not initialise the pool to correct default size, causing overheads on drawable retrieval (usually on update thread).
 
+## `HostOptions.BindIPC` has been superseded by `HostOptions.IPCPort`
+
+Previously, the IPC port used for multiple instances of a single osu!framework app was hardcoded in the IPC host itself, effectively making it so that _all osu!framework apps_ would share the same IPC port, which obviously cannot work.
+
+To allow multiple osu!framework apps to utilise IPC concurrently, `BindIPC` has thus been replaced by `IPCPort`.
+
+- Setting `IPCPort = null` is equivalent to `BindIPC = false`.
+- Setting `IPCPort` to a non-null value is equivalent to `BindIPC = true` *and* will force the use the specific port provided.
+
+Note that it is advised to use a "user port" (in the range of 1024-49151) as per RFC 6335.
+
 # [2023.1213.0](https://github.com/ppy/osu-framework/releases/tag/2023.1213.0)
 
 ## `IParseable.Parse()` has received an `IFormatProvider` argument
