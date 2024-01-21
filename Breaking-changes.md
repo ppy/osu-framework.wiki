@@ -2,7 +2,7 @@ Occasionally we will make changes which require consumers of the framework to ma
 
 This page serves to give a list of all breaking/major changes.
 
-# vNext
+# [2024.121.1](https://github.com/ppy/osu-framework/releases/tag/2024.121.1)
 
 ## `DrawablePool.Get()` wil now throw if the `DrawablePool` did not begin load
 
