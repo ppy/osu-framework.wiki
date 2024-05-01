@@ -79,11 +79,14 @@ namespace MyAwesomeProject.Game
             Fonts.AddStore(scaleAdjustedFontStore);
 
             // Add fonts of a same custom size (200px for this example) to the scale-adjusted font store.
-            AddFont(Resources, @"Resources/Fonts/MyAwesomeFont", scaleAdjustedFontStore);
+            AddFont(Resources, @"Fonts/MyAwesomeFont", scaleAdjustedFontStore);
         }
     }
 }
 ```
+
+> **Warning:**
+> Certain font names may end up getting mangled by the .NET embedded resource machinery. For instance, numbers may be prefixed with underscores. See https://stackoverflow.com/questions/14705211/how-is-net-renaming-my-embedded-resources for more detail. A safe bet is to stick with letters.
 
 ---
 
