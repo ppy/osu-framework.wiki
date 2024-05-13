@@ -44,3 +44,9 @@ Whether to allow access to framework overlays via touch input. When set to `1` (
 - Tap with a second finger to freeze the frame statistics display (similar to holding Shift).
 
 Note that this only works in debug builds. Disable for debug builds by setting to `0`.
+
+# `OSU_INSECURE_REQUESTS`
+
+Whether to allow non-SSL web requests. When not provided, `http://` requests will be automatically converted to `https://`.
+
+Only available in debug builds.
