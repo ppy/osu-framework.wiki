@@ -41,36 +41,28 @@ When you open the solution file, you'll notice that there are three build projec
 
 ## Game logic
 
-If you open up `MyNewProject.Game/MyNewProjectGame.cs`, you'll see the class responsible for some basic game logic. It inherits from the `osu.Framework.Game` super-class and by default, implements a basic [screen stack](https://github.com/ppy/osu-framework/wiki/Screens-and-Screen-Stacks) setup:
+If you open up `MyNewProjectName.Game/MyNewProjectNameGame.cs`, you'll see the class responsible for some basic game logic. It inherits from the `osu.Framework.Game` super-class and by default, implements a basic [screen stack](https://github.com/ppy/osu-framework/wiki/Screens-and-Screen-Stacks) setup:
 
 ```csharp
 namespace MyNewProjectName.Game
 {
-    public partial class MainScreen : Screen
+    public partial class MyNewProjectNameGame : MyNewProjectNameGameBase
     {
+        private ScreenStack screenStack;
+
         [BackgroundDependencyLoader]
         private void load()
         {
-            InternalChildren = new Drawable[]
-            {
-                new Box
-                {
-                    Colour = Color4.Violet,
-                    RelativeSizeAxes = Axes.Both,
-                },
-                new SpriteText
-                {
-                    Y = 20,
-                    Text = "Main Screen",
-                    Anchor = Anchor.TopCentre,
-                    Origin = Anchor.TopCentre,
-                    Font = FontUsage.Default.With(size: 40)
-                },
-                new SpinningBox
-                {
-                    Anchor = Anchor.Centre,
-                }
-            };
+            // Add your top-level game components here.
+            // A screen stack and sample screen has been provided for convenience, but you can replace it if you don't want to use screens.
+            Child = screenStack = new ScreenStack { RelativeSizeAxes = Axes.Both };
+        }
+
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+
+            screenStack.Push(new MainScreen());
         }
     }
 }
@@ -113,7 +105,7 @@ namespace MyNewProjectName.Game
 
 ## Platform specific logic
 
-The logic needed to begin execution of the game is located in `MyNewProject.Desktop/Program.cs`:
+The logic needed to begin execution of the game is located in `MyNewProjectName.Desktop/Program.cs`:
 
 ```csharp
 namespace MyNewProjectName.Desktop
@@ -136,7 +128,7 @@ namespace MyNewProjectName.Desktop
 
 `osu-framework` includes a visual testing framework that helps provide tests that can be verified both visually and systematically via [NUnit](https://nunit.org/). When running the tests project, a utility called the **test browser** will collect all of your tests, and present them in an executable that presents all of the tests in a list.
 	
-The pre-generated project will feature an example test class in `MyGameProject.Game.Tests/Visual/TestSceneMyNewProjectGame.cs`.
+The pre-generated project will feature an example test class in `MyNewProjectName.Game.Tests/Visual/TestSceneMyNewProjectNameGame.cs`.
 	
 In order for your test browser to discover tests, you will need to specify a namespace in which for the browser to look in when constructing it:
 
@@ -159,19 +151,19 @@ In order for your test browser to discover tests, you will need to specify a nam
 }
 ```
 
-Below is an example of a visual test that displays `MyNewProjectGame` in full inside the test browser:
+Below is an example of a visual test that displays `MyNewProjectNameGame` in full inside the test browser:
 
 ```csharp
 namespace MyNewProject.Game.Tests.Visual
 {
-    public partial class TestSceneMyNewProjectGame : TestScene
+    public partial class TestSceneMyNewProjectNameGame : TestScene
     {
-        private MyNewProjectGame game;
+        private MyNewProjectNameGame game;
 
         [BackgroundDependencyLoader]
         private void load(GameHost host)
         {
-            game = new MyNewProjectGame();
+            game = new MyNewProjectNameGame();
             game.SetHost(host);
 
             AddGame(game);
@@ -180,7 +172,7 @@ namespace MyNewProject.Game.Tests.Visual
 }
 ```
 
-Note that in order for you to be able to run the visual tests, you will have to switch your run configuration to the visual tests project. The solution template will generate the setup code necessary for this in `MyGameProject.Game.Tests/Program.cs`.
+Note that in order for you to be able to run the visual tests, you will have to switch your run configuration to the visual tests project. The solution template will generate the setup code necessary for this in `MyNewProjectName.Game.Tests/Program.cs`.
 
 ```csharp
 namespace MyNewProjectName.Game.Tests
