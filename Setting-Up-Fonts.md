@@ -52,7 +52,7 @@ namespace MyAwesomeProject.Game
             Resources.AddStore(new DllResourceStore(@"MyAwesomeProject.dll"));
 
             // Add the custom font to the global font store (Fonts).
-            AddFont(Resources, @"Resources/Fonts/MyAwesomeFont");
+            AddFont(Resources, @"Fonts/MyAwesomeFont");
         }
     }
 }
